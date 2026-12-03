@@ -1,0 +1,66 @@
+# @trackwire/tiktok-pixel
+
+[![CI](https://github.com/trackwire/tiktok-pixel/actions/workflows/ci.yml/badge.svg)](https://github.com/trackwire/tiktok-pixel/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/trackwire/tiktok-pixel/blob/master/LICENSE)
+
+[TikTok Pixel](https://ads.tiktok.com/help/article/tiktok-pixel) driver for [Trackwire](https://github.com/trackwire/core).
+
+```bash
+npm install @trackwire/core @trackwire/tiktok-pixel
+```
+
+With Nuxt, add `'@trackwire/tiktok-pixel/nuxt'` to `modules`. Without a framework, register it yourself:
+
+```ts
+tracker.extend(TikTokPixelDriver);
+```
+
+## Config
+
+```ts
+drivers: {
+  tiktokPixel: {
+    driver: 'tiktok-pixel',
+    pixelId: 'XXXXXXXXXXXXXXXXXXXX',
+  },
+}
+```
+
+| Option | Default | Description |
+|---|---|---|
+| `pixelId` | — | Required. The driver is skipped without it |
+| `trackPageView` | `true` | Tracks a page view with `ttq.page()` on load |
+| `category` | `'marketing'` | Consent category, also written to the script as `data-category` |
+
+`ttq` is set up at boot; the script loads once the category is granted. When the category is granted or withdrawn later, the pixel's consent is updated with `ttq.grantConsent()` or `ttq.revokeConsent()`.
+
+## Events
+
+| Event | TikTok Pixel event |
+|---|---|
+| `auth.register` | `CompleteRegistration` |
+| `search.submit` | `Search` |
+| `wishlist.add` | `AddToWishlist` |
+| `item.view` | `ViewContent` |
+| `cart.add` | `AddToCart` |
+| `checkout.begin` | `InitiateCheckout` |
+| `checkout.payment_info` | `AddPaymentInfo` |
+| `checkout.purchase` | `Purchase` |
+
+Other events, including custom events, are not sent. Commerce events send their `items`, or their `content` when there are no items, as `contents` and `content_ids`, and use `transactionId` as the deduplication `event_id`.
+
+## Development
+
+```bash
+npm install
+npm run build
+npm test
+npm run lint
+npm run typecheck
+```
+
+Releases are managed with [Changesets](https://github.com/changesets/changesets): add a changeset with `npm run changeset`, and the release workflow publishes merged versions to npm.
+
+## License
+
+[MIT](https://github.com/trackwire/tiktok-pixel/blob/master/LICENSE)
