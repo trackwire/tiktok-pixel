@@ -117,12 +117,32 @@ describe('TikTokPixelDriver', () => {
     ]);
   });
 
+  it('sends a value with the non-commerce events that carry one', () => {
+    const { tracker, ttq } = makeTracker({ trackPageView: false });
+
+    tracker.dispatch('item.customize', { id: 12 });
+    tracker.dispatch('file.download', { fileName: 'ticket.pdf' });
+    tracker.dispatch('trial.begin', { value: 0 });
+    tracker.dispatch('lead.submit');
+    tracker.dispatch('contact.begin', { method: 'phone' });
+
+    expect([...ttq]).toEqual([
+      ['track', 'CustomizeProduct', { content_ids: ['12'], contents: [{ content_id: '12' }] }, undefined],
+      ['track', 'Download', {}, undefined],
+      ['track', 'StartTrial', { currency: 'TRY', value: 0 }, undefined],
+      ['track', 'SubmitForm', {}, undefined],
+      ['track', 'Contact', {}, undefined],
+    ]);
+  });
+
   it('ignores events without a TikTok counterpart', () => {
     const { tracker, ttq } = makeTracker({ trackPageView: false });
 
     tracker.dispatch('auth.login', { method: 'email' });
     tracker.dispatch('content.share', { method: 'copy', contentType: 'event' });
     tracker.dispatch('cart.remove', { value: 0 });
+    tracker.dispatch('order.refund', { value: 300, transactionId: 'order-1' });
+    tracker.dispatch('donation.complete', { value: 25 });
     tracker.dispatch('story.open');
 
     expect([...ttq]).toEqual([]);

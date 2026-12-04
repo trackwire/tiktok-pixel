@@ -36,18 +36,56 @@ drivers: {
 
 ## Events
 
+### Account
+
 | Event | TikTok Pixel event |
 |---|---|
 | `auth.register` | `CompleteRegistration` |
+
+### Content and community
+
+| Event | TikTok Pixel event |
+|---|---|
 | `search.submit` | `Search` |
-| `wishlist.add` | `AddToWishlist` |
+| `file.download` | `Download` |
+
+### Products
+
+| Event | TikTok Pixel event |
+|---|---|
 | `item.view` | `ViewContent` |
+| `item.customize` | `CustomizeProduct` |
+| `wishlist.add` | `AddToWishlist` |
+
+### Cart and checkout
+
+| Event | TikTok Pixel event |
+|---|---|
 | `cart.add` | `AddToCart` |
 | `checkout.begin` | `InitiateCheckout` |
 | `checkout.payment_info` | `AddPaymentInfo` |
 | `checkout.purchase` | `Purchase` |
 
-Other events, including custom events, are not sent. Commerce events send their `items`, or their `content` when there are no items, as `contents` and `content_ids`, and use `transactionId` as the deduplication `event_id`.
+### Subscriptions
+
+| Event | TikTok Pixel event |
+|---|---|
+| `subscription.begin` | `Subscribe` |
+| `trial.begin` | `StartTrial` |
+
+### Leads
+
+| Event | TikTok Pixel event |
+|---|---|
+| `lead.submit` | `SubmitForm` |
+| `application.submit` | `SubmitApplication` |
+| `contact.begin` | `Contact` |
+| `appointment.book` | `Schedule` |
+| `location.find` | `FindLocation` |
+
+### Other events
+
+Other events, including custom events, are not sent. Commerce events send their `items`, or their `content` when there are no items, as `contents` and `content_ids`, and use `transactionId` as the deduplication `event_id`. The other events send `value` and `currency` when a `value` is given.
 
 ## Development
 

@@ -1,12 +1,14 @@
 import type {
   CatalogEvent,
   CatalogEventData,
+  CatalogEventName,
   CommerceEventName,
   ConsentCategory,
   DriverContext,
   EventRegistrar,
   TrackingDriver,
   TrackingDriverConfig,
+  TrackingEvent,
   TrackingParams,
 } from '@trackwire/core';
 
@@ -69,7 +71,7 @@ interface TikTokContent {
   quantity?: number
 }
 
-type TikTokCommerceEvent = Exclude<CommerceEventName, 'cart.remove'>;
+type TikTokCommerceEvent = Exclude<CommerceEventName, 'cart.remove' | 'cart.view' | 'checkout.shipping_info' | 'order.refund'>;
 
 const COMMERCE_EVENTS: Record<TikTokCommerceEvent, string> = {
   'item.view': 'ViewContent',
@@ -78,6 +80,19 @@ const COMMERCE_EVENTS: Record<TikTokCommerceEvent, string> = {
   'checkout.payment_info': 'AddPaymentInfo',
   'checkout.purchase': 'Purchase',
 };
+
+const PLAIN_EVENTS = {
+  'file.download': 'Download',
+  'subscription.begin': 'Subscribe',
+  'trial.begin': 'StartTrial',
+  'lead.submit': 'SubmitForm',
+  'application.submit': 'SubmitApplication',
+  'contact.begin': 'Contact',
+  'appointment.book': 'Schedule',
+  'location.find': 'FindLocation',
+} satisfies Partial<Record<CatalogEventName, string>>;
+
+type PlainEventName = keyof typeof PLAIN_EVENTS;
 
 export class TikTokPixelDriver implements TrackingDriver {
   static readonly driver = 'tiktok-pixel';
@@ -109,6 +124,10 @@ export class TikTokPixelDriver implements TrackingDriver {
   subscribe(events: EventRegistrar): void {
     events.listen('auth.register', () => this.track('CompleteRegistration'));
     events.listen('search.submit', event => this.track('Search', { search_string: event.data.term }));
+    events.listen('item.customize', event => this.track('CustomizeProduct', {
+      content_ids: [String(event.data.id)],
+      contents: [{ content_id: String(event.data.id) }],
+    }));
     events.listen('wishlist.add', event => this.track('AddToWishlist', {
       content_ids: [String(event.data.id)],
       contents: [{ content_id: String(event.data.id) }],
@@ -117,6 +136,10 @@ export class TikTokPixelDriver implements TrackingDriver {
 
     for (const [name, tiktokName] of Object.entries(COMMERCE_EVENTS) as Array<[TikTokCommerceEvent, string]>) {
       events.listen(name, event => this.commerce(tiktokName, event));
+    }
+
+    for (const [name, tiktokName] of Object.entries(PLAIN_EVENTS) as Array<[PlainEventName, string]>) {
+      events.listen(name, event => this.track(tiktokName, valued(event)));
     }
   }
 
@@ -160,6 +183,10 @@ function toContents({ items, content, quantity }: CatalogEventData<TikTokCommerc
   }
 
   return content?.id ? [{ content_id: String(content.id), content_name: content.title, quantity }] : [];
+}
+
+function valued({ data, currency }: TrackingEvent): TrackingParams {
+  return data.value === undefined ? {} : { currency, value: data.value };
 }
 
 function createQueue(pixelId: string): Ttq {
