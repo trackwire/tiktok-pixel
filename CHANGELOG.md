@@ -1,5 +1,11 @@
 # @trackwire/tiktok-pixel
 
+## 0.2.1
+
+### Patch Changes
+
+- ef7ab50: Show the TrackWire logo and package badges in the README.
+
 ## 0.2.0
 
 ### Minor Changes
