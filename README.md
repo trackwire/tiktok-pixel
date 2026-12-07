@@ -1,7 +1,18 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/trackwire/.github/master/profile/assets/images/logo/dark/logo.svg">
+    <img alt="Trackwire" src="https://raw.githubusercontent.com/trackwire/.github/master/profile/assets/images/logo/light/logo.svg" width="214" height="60">
+  </picture>
+</p>
+
 # @trackwire/tiktok-pixel
 
 [![CI](https://github.com/trackwire/tiktok-pixel/actions/workflows/ci.yml/badge.svg)](https://github.com/trackwire/tiktok-pixel/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/trackwire/tiktok-pixel/blob/master/LICENSE)
+[![npm](https://img.shields.io/npm/v/@trackwire/tiktok-pixel?color=0d9488)](https://www.npmjs.com/package/@trackwire/tiktok-pixel)
+[![Bundle size](https://img.shields.io/bundlejs/size/@trackwire/tiktok-pixel?color=0d9488)](https://bundlejs.com/?q=@trackwire/tiktok-pixel)
+[![Dependencies](https://img.shields.io/badge/dependencies-0-0d9488)](https://www.npmjs.com/package/@trackwire/tiktok-pixel?activeTab=dependencies)
+[![TypeScript](https://img.shields.io/badge/types-included-0d9488?logo=typescript&logoColor=white)](https://www.npmjs.com/package/@trackwire/tiktok-pixel)
+[![License](https://img.shields.io/badge/license-MIT-0d9488)](https://github.com/trackwire/tiktok-pixel/blob/master/LICENSE)
 
 [TikTok Pixel](https://ads.tiktok.com/help/article/tiktok-pixel) driver for [Trackwire](https://github.com/trackwire/core).
 
